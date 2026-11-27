@@ -1,63 +1,75 @@
-# Fort St. George Museum - AI Guide Project 🏰
+# Fort St. George: AI Museum Guide
 
-An interactive AI-powered guide for exploring the historic Fort St. George Museum in Chennai, India.
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
 
-## 📖 About
+An interactive web guide to the **Fort St. George Museum in Chennai**, housed in India's first British fortress (1644). Visitors can chat with an AI guide, explore exhibits on a map and follow the fort's history on a timeline.
 
-Fort St. George Museum is housed in India's first British fortress, established in 1644. This project provides an intelligent, conversational guide that helps visitors and history enthusiasts explore the museum's rich heritage through engaging storytelling and historical context.
+## Highlights
 
-## 🎯 Features
+- **Answers visitor questions in real time** by streaming responses from a large language model through a Supabase Edge Function, so text appears as it is generated.
+- **Keeps answers on topic** with a dedicated system prompt that focuses the guide on the fort, its collections and visitor information.
+- **Covers 370+ years of history** in an interactive timeline of 14 key events, starting with the fort's founding in 1644.
+- **Lets visitors explore the museum visually** with a clickable map of exhibit hotspots.
+- **Supports light and dark mode** and a responsive layout built with Tailwind CSS and shadcn/ui components.
 
-- **Interactive Historical Guide**: Conversational AI that answers questions about the fort and museum
-- **Rich Historical Context**: Detailed information about 17th-century colonial India
-- **Cultural Sensitivity**: Balanced perspective on colonial history and Indian heritage
-- **Visitor Information**: Practical details about timings, tickets, and location
-- **Storytelling Approach**: Brings artifacts and history to life through vivid narratives
+## Architecture
 
-## 🏛️ What You'll Learn About
+```text
+React + TypeScript front end (Vite)
+   │  user message
+   ▼
+Supabase Edge Function: museum-guide (Deno)
+   │  system prompt + conversation history
+   ▼
+LLM chat completions API (streaming)
+   │  server-sent events
+   ▼
+Chat UI renders tokens as they arrive
+```
 
-- **The Fort**: Built in 1644 by the British East India Company
-- **St. Mary's Church**: The oldest Anglican church in India
-- **Museum Collections**: 
-  - Vintage prints and paintings
-  - Historical coins and currency
-  - Military weapons and uniforms
-  - Manuscripts and documents
-  - Colonial-era artifacts
+## Main components
 
-- **Historical Figures**: 
-  - Elihu Yale (later founder of Yale University)
-  - Robert Clive
-  - British administrators and governors
+| Component | Purpose |
+|---|---|
+| `ChatInterface` | Conversation UI with streaming responses and a typing indicator |
+| `MuseumMap` / `ExhibitHotspot` | Interactive map of museum exhibits |
+| `VirtualTimeline` | Timeline of key events in the fort's history |
+| `HeroSection` | Landing section and introduction |
+| `ThemeToggle` | Light / dark mode switch |
+| `supabase/functions/museum-guide` | Serverless function that calls the LLM and streams the reply |
 
-## 📍 Museum Information
+## Getting started
 
-**Location:**
-- Rajaji Road, Fort St George
-- Near Legislature and Secretariat
-- Chennai, Tamil Nadu 600009, India
+```bash
+git clone https://github.com/itzRahulanand/fort-george-stories.git
+cd fort-george-stories
+npm install
+```
 
-**Timings:**
-- Opens: 9:00 AM Tuesday-Sunday
-- Closed: Mondays
-- Note: Hours may vary on public holidays
+Create a `.env` file with your Supabase project details:
 
-**Admission:**
-- Entry Fee: ₹250 (approx.)
-- Tickets available online and at venue
+```bash
+VITE_SUPABASE_URL=your-project-url
+VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+VITE_SUPABASE_PROJECT_ID=your-project-id
+```
 
-**Contact:**
-- Phone: 044 2567 1127
-- [Official Website](https://chennaimuseum.tn.gov.in)
+Then start the development server:
 
-## 🚀 How to Use This Guide
+```bash
+npm run dev
+```
 
-### Basic Interaction
-Simply ask questions about:
-- Historical events and dates
-- Specific artifacts or collections
-- Architectural features
-- Historical figures
-- Visiting tips and recommendations
+Other scripts: `npm run build` (production build), `npm run lint`, `npm test` (Vitest).
 
-### Example Questions
+## Tech stack
+
+React · TypeScript · Vite · Tailwind CSS · shadcn/ui · Supabase Edge Functions (Deno) · Vitest
+
+## About the museum
+
+Fort St. George Museum displays colonial-era coins, weapons, uniforms, paintings and manuscripts. It is located on Rajaji Road, Chennai, and is closed on Mondays. Check the [official website](https://chennaimuseum.tn.gov.in) for current timings and ticket prices.
